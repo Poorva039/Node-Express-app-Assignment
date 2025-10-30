@@ -1,0 +1,36 @@
+<h2>{{title}}</h2>
+
+<table border="1" cellpadding="5" cellspacing="0" style="margin: 0 auto;">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Country</th>
+      <th>Neighbourhood</th>
+      <th>Room Type</th>
+      <th>Price</th>
+      <th>Thumbnail</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each data}}
+      {{#if this.NAME}}  
+        <tr>
+          <td>{{this.id}}</td>
+          <td>{{this.NAME}}</td>
+          <td>{{this.country}}</td>
+          <td>{{this.neighbourhood}}</td>
+          <td>{{this.[room type]}}</td>
+          <td>{{this.price}}</td>
+          <td>
+            {{#if this.thumbnail}}
+              <img src="{{this.thumbnail}}" width="100" alt="Property Image">
+            {{else}}
+              No image
+            {{/if}}
+          </td>
+        </tr>
+      {{/if}}
+    {{/each}}
+  </tbody>
+</table>

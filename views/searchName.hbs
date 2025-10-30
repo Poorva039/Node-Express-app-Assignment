@@ -1,0 +1,29 @@
+<h2>Search by Property Name (Partial Match)</h2>
+<form method="POST" action="/search/name" class="search-form">
+  <input type="text" name="property_name" placeholder="Enter part of the Property Name" required value="{{enteredValue}}">
+  <button type="submit">Search</button>
+</form>
+
+<hr>
+
+{{#if error}}
+  <p style="color:red;">{{error}}</p>
+{{/if}}
+
+{{#if results}}
+  <div class="property-grid">
+    {{#each results}}
+      <div class="property-card">
+        <p><strong>ID:</strong> {{this.id}}</p>
+        <p><strong>Name:</strong> {{displayName this.NAME}}</p>
+        <p><strong>Country:</strong> {{this.country}}</p>
+        <p><strong>Neighbourhood:</strong> {{this.neighbourhood}}</p>
+        <p><strong>Room Type:</strong> {{this.room_type}}</p>
+        <p><strong>Price:</strong> {{this.price}}</p>
+        {{#if this.thumbnail}}
+          <img src="{{this.thumbnail}}" alt="Property Image">
+        {{/if}}
+      </div>
+    {{/each}}
+  </div>
+{{/if}}

@@ -1,0 +1,23 @@
+{
+  "name": "asn2-poorva",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "csv-parser": "^3.2.0",
+    "csvtojson": "^2.0.13",
+    "express": "^4.21.2",
+    "express-handlebars": "^5.3.5",
+    "express-validator": "^7.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

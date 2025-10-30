@@ -1,0 +1,37 @@
+<h2>Property Details</h2>
+
+{{#if record}}
+  <p><strong>ID:</strong> {{record.id}}</p>
+  <p><strong>Name:</strong> {{displayName record.NAME}}</p>
+  <p><strong>Country:</strong> {{record.country}}</p>
+  <p><strong>Neighbourhood:</strong> {{record.neighbourhood}}</p>
+  <p><strong>Room Type:</strong> {{record.[room type]}}</p>
+  <p><strong>Price:</strong> {{record.price}}</p>
+
+  {{#if record.thumbnail}}
+    <h3>Property Image</h3>
+    <img src="{{record.thumbnail}}" width="300" alt="Thumbnail Image">
+  {{/if}}
+
+  {{#if record.images}}
+    <h3>Gallery</h3>
+    <div class="gallery" style="display:flex; gap:10px; flex-wrap:wrap;">
+      {{#each record.images}}
+        <img src="{{this}}" width="200" alt="Gallery Image">
+      {{/each}}
+    </div>
+  {{else if record.[images ]}}
+    <h3>Gallery</h3>
+    <div class="gallery" style="display:flex; gap:10px; flex-wrap:wrap;">
+      {{#each record.[images ]}}
+        <img src="{{this}}" width="200" alt="Gallery Image">
+      {{/each}}
+    </div>
+  {{else}}
+    <p>No images found for this property.</p>
+  {{/if}}
+{{else}}
+  <p>No record found.</p>
+{{/if}}
+
+

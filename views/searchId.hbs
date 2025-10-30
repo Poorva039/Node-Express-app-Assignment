@@ -1,0 +1,49 @@
+<h2>Search by Property ID</h2>
+<form method="POST" action="/search/id">
+  <label>Property ID:</label>
+  <input type="text" name="property_id" required>
+  <button type="submit">Search</button>
+</form>
+<br>
+<hr>
+
+{{#if error}}
+  <p style="color:red;">{{error}}</p>
+{{/if}}
+
+{{#if result}}
+  <h3>Result for ID {{result.id}}</h3>
+  <p><strong>Name:</strong> {{displayName result.NAME}}</p>
+  <p><strong>Country:</strong> {{result.country}}</p>
+  <p><strong>Neighbourhood:</strong> {{result.neighbourhood}}</p>
+  <p><strong>Room Type:</strong> {{result.[room type]}}</p>
+  <p><strong>Price:</strong> {{result.price}}</p>
+
+  {{#if result.thumbnail}}
+    <h3>Property Image</h3>
+    <img src="{{result.thumbnail}}" width="300" alt="Thumbnail Image">
+  {{/if}}
+
+  {{#if result.images}}
+    <h3>Gallery</h3>
+    <div class="gallery" style="display:flex; gap:10px; flex-wrap:wrap;">
+      {{#each result.images}}
+        <img src="{{this}}" width="200" alt="Gallery Image">
+      {{/each}}
+    </div>
+  {{else if result.[images ]}}
+    <h3>Gallery</h3>
+    <div class="gallery" style="display:flex; gap:10px; flex-wrap:wrap;">
+      {{#each result.[images ]}}
+        <img src="{{this}}" width="200" alt="Gallery Image">
+      {{/each}}
+    </div>
+  {{else}}
+    <p>No images found for this property.</p>
+  {{/if}}
+{{else}}
+  <p>No record found.</p>
+{{/if}}
+
+
+

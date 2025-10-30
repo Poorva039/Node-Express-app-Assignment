@@ -1,0 +1,51 @@
+<h2>{{title}}</h2>
+<form method="POST" action="/viewData/price">
+  <label>Min Price ($):</label>
+  <input type="number" name="minPrice" value="{{minPrice}}" required>
+  <label>Max Price ($):</label>
+  <input type="number" name="maxPrice" value="{{maxPrice}}" required>
+  <button type="submit">Search</button>
+</form>
+<hr>
+
+{{#if error}}
+  <p style="color:red;">{{error}}</p>
+{{/if}}
+
+{{#if results}}
+  <h3>Matching Properties</h3>
+  <table border="1" cellpadding="5" cellspacing="0" style="margin: 0 auto;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Country</th>
+        <th>Neighbourhood</th>
+        <th>Room Type</th>
+        <th>Thumbnail</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each results}}
+        <tr {{#if (eq this.NAME "")}} style="background-color:#ffdddd;"{{/if}}>
+          <td>{{this.id}}</td>
+          <td>{{displayName this.NAME}}</td>
+          <td>{{this.price}}</td>
+          <td>{{this.country}}</td>
+          <td>{{this.neighbourhood}}</td>
+          <td>{{this.[room type]}}</td>
+          <td>
+            {{#if this.thumbnail}}
+              <img src="{{this.thumbnail}}" width="100" alt="Property Image">
+            {{else}}
+              No image
+            {{/if}}
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else if minPrice}}
+  <p>No properties found in the given price range (${{minPrice}} - ${{maxPrice}}).</p>
+{{/if}}
